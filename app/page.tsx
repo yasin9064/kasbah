@@ -1,65 +1,1079 @@
-import Image from "next/image";
+'use client';
+
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+      
+      // Scroll reveal animation
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach((element) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+          element.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsMenuOpen(false);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+    <>
+      {/* Navigation */}
+      <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+        <div className="nav-container container">
+          <div className="logo">Kasbah</div>
+          
+          <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+            <li><a href="#home" onClick={() => scrollToSection('home')}>Home</a></li>
+            <li><a href="#about" onClick={() => scrollToSection('about')}>About</a></li>
+            <li><a href="#menu" onClick={() => scrollToSection('menu')}>Menu</a></li>
+            <li><a href="#gallery" onClick={() => scrollToSection('gallery')}>Gallery</a></li>
+            <li><a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a></li>
+          </ul>
+          
+          <div className="mobile-menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="hero-section">
+        <div className="hero-overlay"></div>
+        <Image 
+          src="/hero-bg.jpg" 
+          alt="Kasbah Restaurant" 
+          fill
           priority
+          className="hero-image"
+          style={{ objectFit: 'cover' }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="hero-content container">
+          <h1 className="hero-title animate-fadeInUp">Welcome to Kasbah</h1>
+          <p className="hero-subtitle animate-fadeInUp delay-1">
+            Where Every Meal is a Celebration
           </p>
+          <p className="hero-description animate-fadeInUp delay-2">
+            Experience premium casual dining with exceptional coffee, exquisite desserts,<br />
+            and a welcoming atmosphere perfect for any occasion.
+          </p>
+          <div className="hero-cta animate-fadeInUp delay-3">
+            <a href="tel:+917004295205" className="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              Call Now
+            </a>
+            <a href="https://maps.google.com/?q=4WCG+Q7+Simalbari,+Bihar" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Get Directions
+            </a>
+            <button onClick={() => scrollToSection('menu')} className="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              View Menu
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-scroll">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Our Story</h2>
+            <p>A Journey of Flavors and Hospitality</p>
+          </div>
+          
+          <div className="about-content">
+            <div className="about-text reveal">
+              <h3>Welcome to Kasbah</h3>
+              <p>
+                Nestled in the heart of Simalbari, Bihar, Kasbah is more than just a restaurant—it&apos;s a destination
+                where culinary excellence meets warm hospitality. We pride ourselves on creating an atmosphere that&apos;s
+                both casual and premium, making every guest feel at home.
+              </p>
+              <p>
+                Whether you&apos;re seeking a quiet solo dining experience, a family gathering, or a celebration with friends,
+                Kasbah offers the perfect setting. Our commitment to quality is reflected in every cup of coffee we brew,
+                every dessert we craft, and every dish we serve.
+              </p>
+              <div className="about-stats">
+                <div className="stat-item">
+                  <div className="stat-number">100+</div>
+                  <div className="stat-label">Daily Guests</div>
+                </div>
+                <div className="stat-item">
+                  <div className="stat-number">50+</div>
+                  <div className="stat-label">Menu Items</div>
+                </div>
+                <div className="stat-item">
+                  <div className="stat-number">5★</div>
+                  <div className="stat-label">Rating</div>
+                </div>
+              </div>
+            </div>
+            <div className="about-image reveal">
+              <Image 
+                src="/restaurant_interior_1767890508619.png" 
+                alt="Kasbah Interior" 
+                width={600}
+                height={400}
+                style={{ borderRadius: 'var(--radius-lg)', objectFit: 'cover' }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Section */}
+      <section className="section why-choose-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Why Choose Kasbah</h2>
+            <p>Experience the Difference</p>
+          </div>
+          
+          <div className="grid grid-3">
+            <div className="card reveal delay-1">
+              <div className="card-icon">☕</div>
+              <h4>Great Coffee</h4>
+              <p>Expertly brewed coffee made from premium beans, served to perfection every time.</p>
+            </div>
+            
+            <div className="card reveal delay-2">
+              <div className="card-icon">🍰</div>
+              <h4>Exquisite Desserts</h4>
+              <p>Handcrafted desserts that are as beautiful as they are delicious, a perfect ending to any meal.</p>
+            </div>
+            
+            <div className="card reveal delay-3">
+              <div className="card-icon">🍵</div>
+              <h4>Premium Tea Selection</h4>
+              <p>Curated collection of fine teas from around the world, served with elegance.</p>
+            </div>
+            
+            <div className="card reveal delay-4">
+              <div className="card-icon">🍸</div>
+              <h4>Craft Cocktails</h4>
+              <p>Creative cocktails and premium spirits to complement your dining experience.</p>
+            </div>
+            
+            <div className="card reveal delay-5">
+              <div className="card-icon">🌟</div>
+              <h4>Solo Dining Friendly</h4>
+              <p>Comfortable and welcoming space perfect for those seeking a peaceful solo dining experience.</p>
+            </div>
+            
+            <div className="card reveal delay-6">
+              <div className="card-icon">👨‍👩‍👧‍👦</div>
+              <h4>Family & Groups Welcome</h4>
+              <p>Spacious seating arrangements ideal for families and group gatherings of all sizes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Menu Section */}
+      <section id="menu" className="section menu-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Our Menu</h2>
+            <p>Carefully Crafted for Your Pleasure</p>
+          </div>
+          
+          <div className="menu-grid">
+            <div className="menu-category reveal">
+              <div className="menu-category-header">
+                <h3>Coffee & Beverages</h3>
+              </div>
+              <div className="menu-items">
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Classic Espresso</h4>
+                    <p>Rich and bold espresso shot</p>
+                  </div>
+                  <div className="menu-item-price">₹120</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Cappuccino</h4>
+                    <p>Creamy espresso with steamed milk</p>
+                  </div>
+                  <div className="menu-item-price">₹150</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Café Latte</h4>
+                    <p>Smooth espresso with silky milk</p>
+                  </div>
+                  <div className="menu-item-price">₹160</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Cold Brew</h4>
+                    <p>Smooth, refreshing cold coffee</p>
+                  </div>
+                  <div className="menu-item-price">₹180</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="menu-category reveal">
+              <div className="menu-category-header">
+                <h3>Cocktails & Spirits</h3>
+              </div>
+              <div className="menu-items">
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Signature Mojito</h4>
+                    <p>Fresh mint, lime, and rum</p>
+                  </div>
+                  <div className="menu-item-price">₹350</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Classic Margarita</h4>
+                    <p>Tequila, lime, triple sec</p>
+                  </div>
+                  <div className="menu-item-price">₹400</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Old Fashioned</h4>
+                    <p>Whiskey, bitters, sugar</p>
+                  </div>
+                  <div className="menu-item-price">₹450</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Kasbah Special</h4>
+                    <p>Our secret blend cocktail</p>
+                  </div>
+                  <div className="menu-item-price">₹500</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="menu-category reveal">
+              <div className="menu-category-header">
+                <h3>Desserts</h3>
+              </div>
+              <div className="menu-items">
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Chocolate Lava Cake</h4>
+                    <p>Warm molten chocolate center</p>
+                  </div>
+                  <div className="menu-item-price">₹220</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Tiramisu</h4>
+                    <p>Classic Italian coffee dessert</p>
+                  </div>
+                  <div className="menu-item-price">₹250</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Crème Brûlée</h4>
+                    <p>Vanilla custard with caramelized sugar</p>
+                  </div>
+                  <div className="menu-item-price">₹280</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Artisan Cheesecake</h4>
+                    <p>Creamy with berry compote</p>
+                  </div>
+                  <div className="menu-item-price">₹300</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="menu-category reveal">
+              <div className="menu-category-header">
+                <h3>Small Plates</h3>
+              </div>
+              <div className="menu-items">
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Bruschetta Trio</h4>
+                    <p>Three varieties on toasted bread</p>
+                  </div>
+                  <div className="menu-item-price">₹280</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Crispy Calamari</h4>
+                    <p>Lightly fried with aioli</p>
+                  </div>
+                  <div className="menu-item-price">₹350</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Cheese Board</h4>
+                    <p>Selection of artisan cheeses</p>
+                  </div>
+                  <div className="menu-item-price">₹450</div>
+                </div>
+                <div className="menu-item">
+                  <div className="menu-item-info">
+                    <h4>Tapas Platter</h4>
+                    <p>Assorted Mediterranean bites</p>
+                  </div>
+                  <div className="menu-item-price">₹550</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section id="gallery" className="section gallery-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Gallery</h2>
+            <p>A Visual Journey Through Kasbah</p>
+          </div>
+          
+          <div className="gallery-grid">
+            <div className="gallery-item reveal">
+              <Image 
+                src="/coffee_hero_1767890417974.png" 
+                alt="Artisanal Coffee" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Artisanal Coffee</h4>
+              </div>
+            </div>
+            
+            <div className="gallery-item reveal">
+              <Image 
+                src="/dessert_premium_1767890441974.png" 
+                alt="Premium Desserts" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Premium Desserts</h4>
+              </div>
+            </div>
+            
+            <div className="gallery-item reveal">
+              <Image 
+                src="/cocktails_bar_1767890464062.png" 
+                alt="Craft Cocktails" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Craft Cocktails</h4>
+              </div>
+            </div>
+            
+            <div className="gallery-item reveal">
+              <Image 
+                src="/small_plates_1767890485347.png" 
+                alt="Small Plates" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Small Plates</h4>
+              </div>
+            </div>
+            
+            <div className="gallery-item reveal">
+              <Image 
+                src="/restaurant_interior_1767890508619.png" 
+                alt="Our Ambiance" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Our Ambiance</h4>
+              </div>
+            </div>
+            
+            <div className="gallery-item reveal">
+              <Image 
+                src="/tea_service_1767890527472.png" 
+                alt="Premium Tea" 
+                width={400}
+                height={300}
+                className="gallery-image"
+              />
+              <div className="gallery-overlay">
+                <h4>Premium Tea</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Experience Section */}
+      <section className="section experience-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>The Kasbah Experience</h2>
+            <p>More Than Just a Meal</p>
+          </div>
+          
+          <div className="experience-grid">
+            <div className="experience-item reveal">
+              <svg className="experience-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <h4>Perfect for Solo Dining</h4>
+              <p>Enjoy your own company in our comfortable and welcoming space designed for individual diners.</p>
+            </div>
+            
+            <div className="experience-item reveal">
+              <svg className="experience-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <h4>Family Friendly</h4>
+              <p>Bring the whole family! We provide a kid-friendly environment with options for all ages.</p>
+            </div>
+            
+            <div className="experience-item reveal">
+              <svg className="experience-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <h4>Convenient Parking</h4>
+              <p>Free parking lot and ample street parking available for your convenience.</p>
+            </div>
+            
+            <div className="experience-item reveal">
+              <svg className="experience-icon" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                <polyline points="17 2 12 7 7 2"></polyline>
+              </svg>
+              <h4>Dine-in & Takeaway</h4>
+              <p>Enjoy our offerings in our cozy restaurant or take them to go—your choice!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact & Location Section */}
+      <section id="contact" className="section contact-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Visit Us</h2>
+            <p>We&apos;re Ready to Serve You</p>
+          </div>
+          
+          <div className="contact-grid">
+            <div className="contact-info reveal">
+              <div className="contact-item">
+                <svg className="contact-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <div>
+                  <h4>Address</h4>
+                  <p>Block Office Road, Pawakhali<br />Simalbari, Bihar 855107</p>
+                  <p className="plus-code">Plus Code: 4WCG+Q7 Simalbari</p>
+                </div>
+              </div>
+              
+              <div className="contact-item">
+                <svg className="contact-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <div>
+                  <h4>Phone</h4>
+                  <p><a href="tel:+917004295205">+91-70042-95205</a></p>
+                </div>
+              </div>
+              
+              <div className="contact-item">
+                <svg className="contact-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <div>
+                  <h4>Opening Hours</h4>
+                  <p>Open Daily</p>
+                  <p>Closes at 11:00 PM</p>
+                </div>
+              </div>
+
+              <div className="cta-buttons">
+                <a href="tel:+917004295205" className="btn btn-primary">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  Call Now
+                </a>
+                <a href="https://maps.google.com/?q=4WCG+Q7+Simalbari,+Bihar" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  Get Directions
+                </a>
+              </div>
+            </div>
+            
+            <div className="contact-map reveal">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3605.0!2d86.6758!3d25.5721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDM0JzE5LjgiTiA4NsKwNDAnMzMuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                width="100%"
+                height="450"
+                style={{ border: 0, borderRadius: 'var(--radius-lg)' }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Kasbah Location"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-content">
+            <div className="footer-section">
+              <h3 className="logo">Kasbah</h3>
+              <p>Premium casual dining in the heart of Simalbari, Bihar.</p>
+              <div className="social-links">
+                <a href="#" className="btn-icon" aria-label="Facebook">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </a>
+                <a href="#" className="btn-icon" aria-label="Instagram">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="#" className="btn-icon" aria-label="Twitter">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            
+            <div className="footer-section">
+              <h4>Quick Links</h4>
+              <ul>
+                <li><a href="#home" onClick={() => scrollToSection('home')}>Home</a></li>
+                <li><a href="#about" onClick={() => scrollToSection('about')}>About Us</a></li>
+                <li><a href="#menu" onClick={() => scrollToSection('menu')}>Menu</a></li>
+                <li><a href="#gallery" onClick={() => scrollToSection('gallery')}>Gallery</a></li>
+                <li><a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a></li>
+              </ul>
+            </div>
+            
+            <div className="footer-section">
+              <h4>Services</h4>
+              <ul>
+                <li>Dine-in</li>
+                <li>Takeaway</li>
+                <li>Table Service</li>
+                <li>Group Bookings</li>
+                <li>Solo Dining</li>
+              </ul>
+            </div>
+            
+            <div className="footer-section">
+              <h4>Contact Info</h4>
+              <ul>
+                <li>Block Office Road, Pawakhali</li>
+                <li>Simalbari, Bihar 855107</li>
+                <li><a href="tel:+917004295205">+91-70042-95205</a></li>
+                <li>Open Daily until 11 PM</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="footer-bottom">
+            <p>&copy; 2026 Kasbah. All rights reserved. Crafted with passion in Simalbari, Bihar.</p>
+          </div>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        /* Hero Section Styles */
+        .hero-section {
+          position: relative;
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
+
+        .hero-image {
+          z-index: -1;
+        }
+
+        .hero-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: var(--gradient-hero);
+          z-index: 0;
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 1;
+          text-align: center;
+          color: white;
+          padding-top: 80px;
+        }
+
+        .hero-title {
+          margin-bottom: var(--spacing-md);
+        }
+
+        .hero-subtitle {
+          font-family: var(--font-display);
+          font-size: clamp(1.5rem, 3vw, 2rem);
+          color: var(--color-accent);
+          margin-bottom: var(--spacing-md);
+        }
+
+        .hero-description {
+          font-size: clamp(1rem, 1.5vw, 1.25rem);
+          margin-bottom: var(--spacing-xl);
+          line-height: 1.8;
+        }
+
+        .hero-cta {
+          display: flex;
+          gap: var(--spacing-md);
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .hero-scroll {
+          position: absolute;
+          bottom: 2rem;
+          left: 50%;
+          transform: translateX(-50%);
+          animation: float 3s ease-in-out infinite;
+          color: white;
+          opacity: 0.7;
+        }
+
+        /* About Section */
+        .about-content {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: var(--spacing-2xl);
+          align-items: center;
+        }
+
+        .about-text h3 {
+          color: var(--color-primary);
+          margin-bottom: var(--spacing-md);
+        }
+
+        .about-text p {
+          margin-bottom: var(--spacing-md);
+        }
+
+        .about-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: var(--spacing-lg);
+          margin-top: var(--spacing-xl);
+        }
+
+        .stat-item {
+          text-align: center;
+          padding: var(--spacing-md);
+          background: var(--gradient-card);
+          border-radius: var(--radius-md);
+          border: 1px solid var(--color-border);
+        }
+
+        .stat-number {
+          font-family: var(--font-display);
+          font-size: 3rem;
+          font-weight: 800;
+          background: var(--gradient-primary);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+          color: var(--color-text-muted);
+          font-size: 0.875rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        /* Why Choose Section */
+        .why-choose-section {
+          background: var(--color-surface);
+        }
+
+        .card-icon {
+          font-size: 3rem;
+          margin-bottom: var(--spacing-md);
+        }
+
+        .card h4 {
+          color: var(--color-primary);
+          margin-bottom: var(--spacing-sm);
+        }
+
+        /* Menu Section */
+        .menu-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: var(--spacing-xl);
+        }
+
+        .menu-category {
+          background: var(--gradient-card);
+          border: 1px solid var(--color-border);
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+        }
+
+        .menu-category-header {
+          background: var(--gradient-primary);
+          padding: var(--spacing-md);
+          text-align: center;
+        }
+
+        .menu-category-header h3 {
+          color: white;
+          font-size: 1.5rem;
+        }
+
+        .menu-items {
+          padding: var(--spacing-lg);
+        }
+
+        .menu-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: var(--spacing-md);
+          padding: var(--spacing-md) 0;
+          border-bottom: 1px solid var(--color-divider);
+        }
+
+        .menu-item:last-child {
+          border-bottom: none;
+        }
+
+        .menu-item h4 {
+          font-size: 1.125rem;
+          margin-bottom: 0.25rem;
+          color: var(--color-text-primary);
+        }
+
+        .menu-item p {
+          font-size: 0.875rem;
+          color: var(--color-text-muted);
+        }
+
+        .menu-item-price {
+          font-family: var(--font-display);
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: var(--color-accent);
+          white-space: nowrap;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+          background: var(--color-surface);
+        }
+
+        .gallery-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: var(--spacing-lg);
+        }
+
+        .gallery-item {
+          position: relative;
+          overflow: hidden;
+          border-radius: var(--radius-lg);
+          cursor: pointer;
+          aspect-ratio: 4/3;
+        }
+
+        .gallery-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform var(--transition-slow);
+        }
+
+        .gallery-overlay {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: var(--gradient-hero);
+          padding: var(--spacing-md);
+          transform: translateY(100%);
+          transition: transform var(--transition-base);
+        }
+
+        .gallery-item:hover .gallery-image {
+          transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+          transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+          color: white;
+          font-size: 1.25rem;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: var(--spacing-xl);
+        }
+
+        .experience-item {
+          text-align: center;
+          padding: var(--spacing-lg);
+        }
+
+        .experience-icon {
+          color: var(--color-primary);
+          margin-bottom: var(--spacing-md);
+        }
+
+        .experience-item h4 {
+          color: var(--color-primary);
+          margin-bottom: var(--spacing-sm);
+        }
+
+        /* Contact Section */
+        .contact-section {
+          background: var(--color-surface);
+        }
+
+        .contact-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: var(--spacing-2xl);
+        }
+
+        .contact-info {
+          display: flex;
+          flex-direction: column;
+          gap: var(--spacing-xl);
+        }
+
+        .contact-item {
+          display: flex;
+          gap: var(--spacing-md);
+          align-items: flex-start;
+        }
+
+        .contact-icon {
+          color: var(--color-primary);
+          flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+          color: var(--color-primary);
+          margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+          color: var(--color-text-secondary);
+          transition: color var(--transition-fast);
+        }
+
+        .contact-item a:hover {
+          color: var(--color-primary);
+        }
+
+        .plus-code {
+          font-family: monospace;
+          color: var(--color-text-muted);
+          font-size: 0.875rem;
+        }
+
+        .cta-buttons {
+          display: flex;
+          gap: var(--spacing-md);
+          flex-wrap: wrap;
+        }
+
+        /* Footer */
+        .footer {
+          background: var(--color-background);
+          border-top: 1px solid var(--color-border);
+          padding: var(--spacing-3xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: var(--spacing-xl);
+          margin-bottom: var(--spacing-xl);
+        }
+
+        .footer-section h4 {
+          color: var(--color-primary);
+          margin-bottom: var(--spacing-md);
+          font-size: 1.125rem;
+        }
+
+        .footer-section p {
+          margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section ul {
+          list-style: none;
+        }
+
+        .footer-section ul li {
+          margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+          color: var(--color-text-secondary);
+          transition: color var(--transition-fast);
+        }
+
+        .footer-section ul li a:hover {
+          color: var(--color-primary);
+        }
+
+        .social-links {
+          display: flex;
+          gap: var(--spacing-sm);
+          margin-top: var(--spacing-md);
+        }
+
+        .footer-bottom {
+          text-align: center;
+          padding-top: var(--spacing-lg);
+          border-top: 1px solid var(--color-border);
+          color: var(--color-text-muted);
+        }
+
+        /* Animation Delays */
+        .delay-1 {
+          animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+          animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+          animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+          animation-delay: 0.4s;
+        }
+
+        .delay-5 {
+          animation-delay: 0.5s;
+        }
+
+        .delay-6 {
+          animation-delay: 0.6s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .about-content,
+          .contact-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .about-stats {
+            grid-template-columns: 1fr;
+          }
+
+          .hero-cta {
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .hero-cta .btn {
+            width: 100%;
+            max-width: 300px;
+          }
+
+          .cta-buttons {
+            flex-direction: column;
+          }
+
+          .cta-buttons .btn {
+            width: 100%;
+          }
+        }
+      `}</style>
+    </>
   );
 }
