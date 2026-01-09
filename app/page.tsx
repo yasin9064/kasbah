@@ -679,6 +679,7 @@ export default function Home() {
                 <div>
                   <h4>Phone</h4>
                   <p><a href="tel:+917004295205">+91-70042-95205</a></p>
+                  <p><a href="tel:+918368665766">+91-83686-65766</a></p>
                 </div>
               </div>
               
