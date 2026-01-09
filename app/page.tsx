@@ -41,7 +41,9 @@ export default function Home() {
       {/* Navigation */}
       <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="nav-container container">
-          <div className="logo">Kasbah</div>
+          <div className="logo">
+            <Image src="/images/Kasbah White Logo.png" alt="Logo" width={200} height={60} />
+          </div>
           
           <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
             <li><a href="#home" onClick={() => scrollToSection('home')}>Home</a></li>
@@ -63,7 +65,7 @@ export default function Home() {
       <section id="home" className="hero-section">
         <div className="hero-overlay"></div>
         <Image 
-          src="/hero-bg.jpg" 
+          src="/images/Upper Gallery/J.png" 
           alt="Kasbah Restaurant" 
           fill
           priority
@@ -146,7 +148,7 @@ export default function Home() {
             </div>
             <div className="about-image reveal">
               <Image 
-                src="/restaurant_interior_1767890508619.png" 
+                src="/images/Upper Gallery/I.png" 
                 alt="Kasbah Interior" 
                 width={600}
                 height={400}
@@ -368,84 +370,68 @@ export default function Home() {
             <h2>Gallery</h2>
             <p>A Visual Journey Through Kasbah</p>
           </div>
-          
-          <div className="gallery-grid">
-            <div className="gallery-item reveal">
-              <Image 
-                src="/coffee_hero_1767890417974.png" 
-                alt="Artisanal Coffee" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Artisanal Coffee</h4>
-              </div>
+        </div>
+        
+        {/* Upper Gallery - Scrolls Right */}
+        <div className="gallery-scroll-container">
+          <h3 className="gallery-row-title">Upper Gallery</h3>
+          <div className="gallery-scroll-row scroll-right">
+            <div className="gallery-scroll-track">
+              {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'].map((img, index) => (
+                <div key={`upper-${index}`} className="gallery-scroll-item">
+                  <Image 
+                    src={`/images/Upper Gallery/${img}.png`}
+                    alt={`Upper Gallery ${img}`}
+                    width={400}
+                    height={300}
+                    className="gallery-scroll-image"
+                  />
+                </div>
+              ))}
+              {/* Duplicate for seamless loop */}
+              {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'].map((img, index) => (
+                <div key={`upper-dup-${index}`} className="gallery-scroll-item">
+                  <Image 
+                    src={`/images/Upper Gallery/${img}.png`}
+                    alt={`Upper Gallery ${img}`}
+                    width={400}
+                    height={300}
+                    className="gallery-scroll-image"
+                  />
+                </div>
+              ))}
             </div>
-            
-            <div className="gallery-item reveal">
-              <Image 
-                src="/dessert_premium_1767890441974.png" 
-                alt="Premium Desserts" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Premium Desserts</h4>
-              </div>
-            </div>
-            
-            <div className="gallery-item reveal">
-              <Image 
-                src="/cocktails_bar_1767890464062.png" 
-                alt="Craft Cocktails" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Craft Cocktails</h4>
-              </div>
-            </div>
-            
-            <div className="gallery-item reveal">
-              <Image 
-                src="/small_plates_1767890485347.png" 
-                alt="Small Plates" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Small Plates</h4>
-              </div>
-            </div>
-            
-            <div className="gallery-item reveal">
-              <Image 
-                src="/restaurant_interior_1767890508619.png" 
-                alt="Our Ambiance" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Our Ambiance</h4>
-              </div>
-            </div>
-            
-            <div className="gallery-item reveal">
-              <Image 
-                src="/tea_service_1767890527472.png" 
-                alt="Premium Tea" 
-                width={400}
-                height={300}
-                className="gallery-image"
-              />
-              <div className="gallery-overlay">
-                <h4>Premium Tea</h4>
-              </div>
+          </div>
+        </div>
+
+        {/* Lower Gallery - Scrolls Left */}
+        <div className="gallery-scroll-container">
+          <h3 className="gallery-row-title">Lower Gallery</h3>
+          <div className="gallery-scroll-row scroll-left">
+            <div className="gallery-scroll-track">
+              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'].map((img, index) => (
+                <div key={`lower-${index}`} className="gallery-scroll-item">
+                  <Image 
+                    src={`/images/Lower Gallery/${img}.png`}
+                    alt={`Lower Gallery ${img}`}
+                    width={400}
+                    height={300}
+                    className="gallery-scroll-image"
+                  />
+                </div>
+              ))}
+              {/* Duplicate for seamless loop */}
+              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'].map((img, index) => (
+                <div key={`lower-dup-${index}`} className="gallery-scroll-item">
+                  <Image 
+                    src={`/images/Lower Gallery/${img}.png`}
+                    alt={`Lower Gallery ${img}`}
+                    width={400}
+                    height={300}
+                    className="gallery-scroll-image"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -676,7 +662,10 @@ export default function Home() {
           z-index: 1;
           text-align: center;
           color: white;
-          padding-top: 80px;
+          padding: 80px var(--spacing-md) var(--spacing-lg);
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
         }
 
         .hero-title {
@@ -694,6 +683,14 @@ export default function Home() {
           font-size: clamp(1rem, 1.5vw, 1.25rem);
           margin-bottom: var(--spacing-xl);
           line-height: 1.8;
+          max-width: 800px;
+          margin-left: auto;
+          margin-right: auto;
+          padding: 0 var(--spacing-md);
+        }
+
+        .hero-description br {
+          display: inline;
         }
 
         .hero-cta {
@@ -765,7 +762,21 @@ export default function Home() {
 
         /* Why Choose Section */
         .why-choose-section {
-          background: var(--color-surface);
+          background: var(--color-surface-light);
+        }
+
+        .why-choose-section .section-title h2 {
+          color: var(--color-primary);
+          background: none;
+          -webkit-text-fill-color: currentColor;
+        }
+
+        .why-choose-section .section-title p {
+          color: var(--color-text-medium);
+        }
+
+        .why-choose-section .section-title::after {
+          background: var(--gradient-primary);
         }
 
         .card-icon {
@@ -778,6 +789,10 @@ export default function Home() {
           margin-bottom: var(--spacing-sm);
         }
 
+        .card p {
+          color: var(--color-text-medium);
+        }
+
         /* Menu Section */
         .menu-grid {
           display: grid;
@@ -786,14 +801,15 @@ export default function Home() {
         }
 
         .menu-category {
-          background: var(--gradient-card);
+          background: var(--gradient-card-dark);
           border: 1px solid var(--color-border);
           border-radius: var(--radius-lg);
           overflow: hidden;
+          box-shadow: var(--shadow-md);
         }
 
         .menu-category-header {
-          background: var(--gradient-primary);
+          background: var(--gradient-accent);
           padding: var(--spacing-md);
           text-align: center;
         }
@@ -805,6 +821,7 @@ export default function Home() {
 
         .menu-items {
           padding: var(--spacing-lg);
+          background: rgba(255, 255, 255, 0.05);
         }
 
         .menu-item {
@@ -828,65 +845,117 @@ export default function Home() {
 
         .menu-item p {
           font-size: 0.875rem;
-          color: var(--color-text-muted);
+          color: var(--color-text-secondary);
         }
 
         .menu-item-price {
           font-family: var(--font-display);
           font-size: 1.25rem;
           font-weight: 700;
-          color: var(--color-accent);
+          color: var(--color-accent-bright);
           white-space: nowrap;
         }
 
         /* Gallery Section */
         .gallery-section {
-          background: var(--color-surface);
-        }
-
-        .gallery-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: var(--spacing-lg);
-        }
-
-        .gallery-item {
-          position: relative;
+          background: var(--color-surface-light);
           overflow: hidden;
-          border-radius: var(--radius-lg);
-          cursor: pointer;
-          aspect-ratio: 4/3;
         }
 
-        .gallery-image {
+        .gallery-section .section-title h2 {
+          color: var(--color-primary);
+          background: none;
+          -webkit-text-fill-color: currentColor;
+        }
+
+        .gallery-section .section-title p {
+          color: var(--color-text-medium);
+        }
+
+        .gallery-scroll-container {
+          margin: var(--spacing-xl) 0;
+          overflow: hidden;
+        }
+
+        .gallery-row-title {
+          font-family: var(--font-display);
+          font-size: 1.75rem;
+          font-weight: 700;
+          color: var(--color-primary);
+          text-align: center;
+          margin-bottom: var(--spacing-md);
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+        }
+
+        .gallery-scroll-row {
+          overflow: hidden;
+          position: relative;
+          width: 100%;
+        }
+
+        .gallery-scroll-track {
+          display: flex;
+          gap: var(--spacing-md);
+          width: max-content;
+        }
+
+        .scroll-right .gallery-scroll-track {
+          animation: scrollRight 60s linear infinite;
+        }
+
+        .scroll-left .gallery-scroll-track {
+          animation: scrollLeft 60s linear infinite;
+        }
+
+        .gallery-scroll-row:hover .gallery-scroll-track {
+          animation-play-state: paused;
+        }
+
+        .gallery-scroll-item {
+          position: relative;
+          width: 400px;
+          height: 300px;
+          border-radius: var(--radius-lg);
+          overflow: hidden;
+          flex-shrink: 0;
+          box-shadow: var(--shadow-md);
+          transition: transform var(--transition-base);
+        }
+
+        .gallery-scroll-item:hover {
+          transform: scale(1.05);
+          box-shadow: var(--shadow-lg);
+          z-index: 10;
+        }
+
+        .gallery-scroll-image {
           width: 100%;
           height: 100%;
           object-fit: cover;
           transition: transform var(--transition-slow);
         }
 
-        .gallery-overlay {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          background: var(--gradient-hero);
-          padding: var(--spacing-md);
-          transform: translateY(100%);
-          transition: transform var(--transition-base);
-        }
-
-        .gallery-item:hover .gallery-image {
+        .gallery-scroll-item:hover .gallery-scroll-image {
           transform: scale(1.1);
         }
 
-        .gallery-item:hover .gallery-overlay {
-          transform: translateY(0);
+        @keyframes scrollRight {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
         }
 
-        .gallery-overlay h4 {
-          color: white;
-          font-size: 1.25rem;
+        @keyframes scrollLeft {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0);
+          }
         }
 
         /* Experience Section */
@@ -907,13 +976,27 @@ export default function Home() {
         }
 
         .experience-item h4 {
-          color: var(--color-primary);
+          color: var(--color-text-primary);
           margin-bottom: var(--spacing-sm);
+        }
+
+        .experience-item p {
+          color: var(--color-text-secondary);
         }
 
         /* Contact Section */
         .contact-section {
-          background: var(--color-surface);
+          background: var(--color-surface-light);
+        }
+
+        .contact-section .section-title h2 {
+          color: var(--color-primary);
+          background: none;
+          -webkit-text-fill-color: currentColor;
+        }
+
+        .contact-section .section-title p {
+          color: var(--color-text-medium);
         }
 
         .contact-grid {
@@ -944,13 +1027,19 @@ export default function Home() {
           margin-bottom: 0.5rem;
         }
 
+        .contact-item p {
+          color: var(--color-text-dark);
+        }
+
         .contact-item a {
-          color: var(--color-text-secondary);
+          color: var(--color-primary);
           transition: color var(--transition-fast);
+          font-weight: 500;
         }
 
         .contact-item a:hover {
-          color: var(--color-primary);
+          color: var(--color-primary-dark);
+          text-decoration: underline;
         }
 
         .plus-code {
@@ -1045,6 +1134,47 @@ export default function Home() {
         }
 
         /* Responsive Design */
+        
+        /* Large Desktop (1920px and above) */
+        @media (min-width: 1920px) {
+          .container {
+            max-width: 1600px;
+          }
+          
+          .gallery-scroll-item {
+            width: 500px;
+            height: 375px;
+          }
+        }
+
+        /* Desktop (1025px - 1919px) - Default styles mostly apply */
+        @media (max-width: 1440px) {
+          .nav-container {
+            padding: 1.25rem var(--spacing-md);
+          }
+        }
+
+        /* Tablet Landscape & Small Desktop (1024px and below) */
+        @media (max-width: 1024px) {
+          .container {
+            padding: 0 var(--spacing-md);
+          }
+
+          .menu-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          }
+
+          .gallery-scroll-item {
+            width: 350px;
+            height: 262px;
+          }
+
+          .experience-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        /* Tablet Portrait (768px and below) */
         @media (max-width: 768px) {
           .about-content,
           .contact-grid {
@@ -1055,22 +1185,334 @@ export default function Home() {
             grid-template-columns: 1fr;
           }
 
+          .hero-description br {
+            display: none;
+          }
+
+          .hero-content {
+            padding: 100px var(--spacing-md) var(--spacing-md);
+          }
+
           .hero-cta {
             flex-direction: column;
             align-items: center;
+            gap: var(--spacing-md);
           }
 
           .hero-cta .btn {
             width: 100%;
-            max-width: 300px;
+            max-width: 350px;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
           }
 
           .cta-buttons {
             flex-direction: column;
+            gap: var(--spacing-md);
           }
 
           .cta-buttons .btn {
             width: 100%;
+          }
+
+          .menu-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .experience-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .gallery-scroll-item {
+            width: 300px;
+            height: 225px;
+          }
+
+          .gallery-row-title {
+            font-size: 1.5rem;
+          }
+
+          .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+          }
+
+          .hero-section {
+            height: auto;
+            min-height: 100vh;
+          }
+
+          .nav-container {
+            padding: 1rem var(--spacing-md);
+          }
+
+          .logo {
+            font-size: 1.5rem;
+          }
+
+          .about-image img {
+            width: 100% !important;
+            height: auto !important;
+          }
+
+          .section {
+            padding: var(--spacing-2xl) 0;
+          }
+        }
+
+        /* Mobile Landscape (640px and below) */
+        @media (max-width: 640px) {
+          .gallery-scroll-item {
+            width: 280px;
+            height: 210px;
+          }
+
+          .scroll-right .gallery-scroll-track,
+          .scroll-left .gallery-scroll-track {
+            animation-duration: 45s;
+          }
+
+          .card {
+            padding: var(--spacing-lg) var(--spacing-md);
+          }
+
+          .stat-number {
+            font-size: 2.5rem;
+          }
+
+          .menu-category-header h3 {
+            font-size: 1.25rem;
+          }
+
+          .menu-items {
+            padding: var(--spacing-md);
+          }
+
+          .footer-content {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+          }
+        }
+
+        /* Mobile Portrait (480px and below) */
+        @media (max-width: 480px) {
+          .container {
+            padding: 0 1rem;
+          }
+
+          .hero-section {
+            min-height: 100vh;
+            height: auto;
+          }
+
+          .hero-content {
+            padding: 90px 1rem var(--spacing-lg);
+          }
+
+          .hero-title {
+            font-size: 2.25rem;
+            line-height: 1.1;
+          }
+
+          .hero-subtitle {
+            font-size: 1.25rem;
+          }
+
+          .hero-description {
+            font-size: 0.95rem;
+            padding: 0;
+          }
+
+          .gallery-scroll-item {
+            width: 250px;
+            height: 187px;
+          }
+
+          .gallery-row-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-sm);
+          }
+
+          .gallery-scroll-container {
+            margin: var(--spacing-md) 0;
+          }
+
+          .btn {
+            padding: 1rem 1.5rem;
+            font-size: 0.9375rem;
+            min-height: 48px;
+          }
+
+          .stat-number {
+            font-size: 2rem;
+          }
+
+          .experience-item {
+            padding: var(--spacing-md);
+          }
+
+          .experience-icon {
+            width: 50px;
+            height: 50px;
+          }
+
+          .contact-icon {
+            width: 30px;
+            height: 30px;
+          }
+
+          .menu-item {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .menu-item-price {
+            margin-top: 0.25rem;
+          }
+
+          .logo {
+            font-size: 1.25rem;
+          }
+
+          .logo img {
+            max-width: 130px;
+            max-height: 45px;
+          }
+
+          .social-links {
+            justify-content: center;
+          }
+
+          .section-title h2 {
+            font-size: 2rem;
+          }
+
+          .section-title p {
+            font-size: 0.95rem;
+          }
+
+          .card {
+            padding: var(--spacing-md);
+          }
+
+          .card h4 {
+            font-size: 1.125rem;
+          }
+        }
+
+        /* Small Mobile (375px and below) */
+        @media (max-width: 375px) {
+          .gallery-scroll-item {
+            width: 220px;
+            height: 165px;
+          }
+
+          .gallery-row-title {
+            font-size: 1.125rem;
+          }
+
+          h1 {
+            font-size: 2rem;
+          }
+
+          h2 {
+            font-size: 1.75rem;
+          }
+
+          .btn {
+            padding: 0.75rem 1.25rem;
+            font-size: 0.8125rem;
+          }
+
+          .card {
+            padding: var(--spacing-md);
+          }
+
+          .stat-number {
+            font-size: 1.75rem;
+          }
+        }
+
+        /* Extra Small Mobile (320px) */
+        @media (max-width: 320px) {
+          .gallery-scroll-item {
+            width: 200px;
+            height: 150px;
+          }
+
+          .container {
+            padding: 0 1rem;
+          }
+
+          .nav-container {
+            padding: 0.875rem 1rem;
+          }
+
+          .logo {
+            font-size: 1.125rem;
+          }
+        }
+
+        /* Landscape Orientation Specific */
+        @media (max-height: 600px) and (orientation: landscape) {
+          .hero-section {
+            height: auto;
+            min-height: 100vh;
+            padding: var(--spacing-3xl) 0;
+          }
+
+          .hero-content {
+            padding-top: 100px;
+            padding-bottom: var(--spacing-xl);
+          }
+
+          .hero-scroll {
+            display: none;
+          }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+          .btn:hover::before {
+            display: none;
+          }
+
+          .gallery-scroll-item:hover {
+            transform: none;
+          }
+
+          .gallery-scroll-item:active {
+            transform: scale(0.98);
+          }
+
+          .card:hover {
+            transform: none;
+          }
+
+          .btn:active {
+            transform: scale(0.98);
+          }
+        }
+
+        /* High Resolution Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+          .gallery-scroll-image {
+            image-rendering: -webkit-optimize-contrast;
+          }
+        }
+
+        /* Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+          }
+
+          .scroll-right .gallery-scroll-track,
+          .scroll-left .gallery-scroll-track {
+            animation: none;
           }
         }
       `}</style>
