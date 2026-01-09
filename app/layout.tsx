@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Kasbah - Premium Casual Dining | Simalbari, Bihar",
+  title: "Kasbah",
   description:
     "Experience exceptional dining at Kasbah. Known for our great coffee, exquisite desserts, and premium tea selection. Perfect for solo dining, families, and groups. Located in Simalbari, Bihar. Open daily until 11 PM.",
   keywords:

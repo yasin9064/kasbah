@@ -50,6 +50,7 @@ export default function Home() {
             <li><a href="#about" onClick={() => scrollToSection('about')}>About</a></li>
             <li><a href="#menu" onClick={() => scrollToSection('menu')}>Menu</a></li>
             <li><a href="#gallery" onClick={() => scrollToSection('gallery')}>Gallery</a></li>
+            <li><a href="#reviews" onClick={() => scrollToSection('reviews')}>Reviews</a></li>
             <li><a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a></li>
           </ul>
           
@@ -374,7 +375,7 @@ export default function Home() {
         
         {/* Upper Gallery - Scrolls Right */}
         <div className="gallery-scroll-container">
-          <h3 className="gallery-row-title">Upper Gallery</h3>
+          <h3 className="gallery-row-title">Moments</h3>
           <div className="gallery-scroll-row scroll-right">
             <div className="gallery-scroll-track">
               {['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'].map((img, index) => (
@@ -406,7 +407,7 @@ export default function Home() {
 
         {/* Lower Gallery - Scrolls Left */}
         <div className="gallery-scroll-container">
-          <h3 className="gallery-row-title">Lower Gallery</h3>
+          <h3 className="gallery-row-title">Cuisine</h3>
           <div className="gallery-scroll-row scroll-left">
             <div className="gallery-scroll-track">
               {['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'].map((img, index) => (
@@ -433,6 +434,167 @@ export default function Home() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Reviews Section */}
+      <section id="reviews" className="section reviews-section">
+        <div className="container">
+          <div className="section-title reveal">
+            <h2>Customer Reviews</h2>
+            <p>What Our Guests Are Saying</p>
+          </div>
+          
+          <div className="reviews-grid">
+            <div className="review-card reveal delay-1">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Priyanshu Ravidas</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Best snooker café in my hometown. No noise. Just clean tables and pure vibe."
+              </p>
+              <div className="review-date">3 weeks ago</div>
+            </div>
+
+            <div className="review-card reveal delay-2">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Faiz Akram Noori</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Awesome 👍 Place for party and celebrations"
+              </p>
+              <div className="review-date">2 months ago</div>
+            </div>
+
+            <div className="review-card reveal delay-3">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Rashid Subhani</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Very good atmosphere, delicious food and beverages, excellent services and have a wonderful party lounge with big parking space"
+              </p>
+              <div className="review-date">a year ago</div>
+            </div>
+
+            <div className="review-card reveal delay-4">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Shamsher Yusuf</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Finally a perfect dine in place with open garden view to eat peacefully and have some delicious tandoor recipes"
+              </p>
+              <div className="review-date">a year ago</div>
+            </div>
+
+            <div className="review-card reveal delay-5">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Shahzada Wasim</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Awesome foods and beverages. Also staffs and people were very nice. Thank you Kasba for such wonderful and delicious foods!!! Hope to visit again with my family and friends !!!!!!!!!!!"
+              </p>
+              <div className="review-date">a year ago</div>
+            </div>
+
+            <div className="review-card reveal delay-6">
+              <div className="review-header">
+                <div className="review-avatar">
+                  <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div className="review-info">
+                  <h4>Shadab Rahman</h4>
+                  <div className="review-rating">
+                    <span className="stars">★★★★★</span>
+                    <span className="rating-text">5.0</span>
+                  </div>
+                </div>
+              </div>
+              <p className="review-text">
+                "Nice ambience, beautiful place to chill for dinner, little expensive but worthy, delicious food."
+              </p>
+              <div className="review-date">a year ago</div>
+            </div>
+          </div>
+
+          <div className="google-reviews-link reveal">
+            <a 
+              href="https://www.google.com/maps/place/KASBAH/@26.120149,87.9273197,15z/data=!4m8!3m7!1s0x39e515001b58a6a7:0x932e5f79d05d8d8a!8m2!3d26.120149!4d87.9273197!9m1!1b1!16s%2Fg%2F11y3g9zr4j" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+              </svg>
+              View All Reviews on Google
+            </a>
           </div>
         </div>
       </section>
@@ -551,7 +713,7 @@ export default function Home() {
             
             <div className="contact-map reveal">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3605.0!2d86.6758!3d25.5721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjXCsDM0JzE5LjgiTiA4NsKwNDAnMzMuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10132.414083007256!2d87.92731973269476!3d26.120149861386835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e515001b58a6a7%3A0x932e5f79d05d8d8a!2sKASBAH!5e0!3m2!1sen!2sin!4v1767945951138!5m2!1sen!2sin"
                 width="100%"
                 height="450"
                 style={{ border: 0, borderRadius: 'var(--radius-lg)' }}
@@ -600,6 +762,7 @@ export default function Home() {
                 <li><a href="#about" onClick={() => scrollToSection('about')}>About Us</a></li>
                 <li><a href="#menu" onClick={() => scrollToSection('menu')}>Menu</a></li>
                 <li><a href="#gallery" onClick={() => scrollToSection('gallery')}>Gallery</a></li>
+                <li><a href="#reviews" onClick={() => scrollToSection('reviews')}>Reviews</a></li>
                 <li><a href="#contact" onClick={() => scrollToSection('contact')}>Contact</a></li>
               </ul>
             </div>
@@ -958,6 +1121,150 @@ export default function Home() {
           }
         }
 
+        /* Customer Reviews Section */
+        .reviews-section {
+          background: var(--color-background);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .reviews-section::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(135deg, rgba(33, 94, 97, 0.1) 0%, rgba(26, 45, 56, 0.15) 100%);
+          z-index: 0;
+        }
+
+        .reviews-section .container {
+          position: relative;
+          z-index: 1;
+        }
+
+        .reviews-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+          gap: var(--spacing-xl);
+          margin-bottom: var(--spacing-2xl);
+        }
+
+        .review-card {
+          background: var(--color-surface-card);
+          border-radius: var(--radius-lg);
+          padding: var(--spacing-xl);
+          box-shadow: var(--shadow-md);
+          transition: all var(--transition-base);
+          border: 1px solid var(--color-border-light);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .review-card::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 4px;
+          background: var(--gradient-accent);
+          transform: scaleX(0);
+          transition: transform var(--transition-base);
+        }
+
+        .review-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-lg);
+          border-color: var(--color-primary-light);
+        }
+
+        .review-card:hover::before {
+          transform: scaleX(1);
+        }
+
+        .review-header {
+          display: flex;
+          gap: var(--spacing-md);
+          align-items: flex-start;
+          margin-bottom: var(--spacing-md);
+        }
+
+        .review-avatar {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background: var(--gradient-primary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          flex-shrink: 0;
+        }
+
+        .review-avatar svg {
+          width: 30px;
+          height: 30px;
+        }
+
+        .review-info {
+          flex: 1;
+        }
+
+        .review-info h4 {
+          color: var(--color-text-dark);
+          margin-bottom: 0.5rem;
+          font-size: 1.125rem;
+        }
+
+        .review-rating {
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-xs);
+        }
+
+        .stars {
+          color: var(--color-accent);
+          font-size: 1.125rem;
+          letter-spacing: 2px;
+        }
+
+        .rating-text {
+          font-weight: 600;
+          color: var(--color-text-dark);
+          font-size: 0.875rem;
+        }
+
+        .review-text {
+          color: var(--color-text-dark);
+          line-height: 1.8;
+          margin-bottom: var(--spacing-md);
+          font-size: 1rem;
+          font-style: italic;
+        }
+
+        .review-date {
+          color: var(--color-text-muted);
+          font-size: 0.875rem;
+          font-weight: 500;
+        }
+
+        .google-reviews-link {
+          text-align: center;
+          margin-top: var(--spacing-2xl);
+        }
+
+        .google-reviews-link .btn {
+          display: inline-flex;
+          align-items: center;
+          gap: var(--spacing-sm);
+        }
+
+        .google-reviews-link .btn svg {
+          flex-shrink: 0;
+        }
+
         /* Experience Section */
         .experience-grid {
           display: grid;
@@ -1232,6 +1539,15 @@ export default function Home() {
             font-size: 1.5rem;
           }
 
+          .reviews-grid {
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+          }
+
+          .review-card {
+            padding: var(--spacing-lg);
+          }
+
           .footer-content {
             grid-template-columns: repeat(2, 1fr);
           }
@@ -1334,6 +1650,14 @@ export default function Home() {
 
           .gallery-scroll-container {
             margin: var(--spacing-md) 0;
+          }
+
+          .review-card {
+            padding: var(--spacing-md);
+          }
+
+          .review-header {
+            gap: var(--spacing-sm);
           }
 
           .btn {
